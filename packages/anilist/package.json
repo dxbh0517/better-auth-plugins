@@ -1,0 +1,27 @@
+{
+  "name": "better-auth-anilist",
+  "version": "0.1.0",
+  "description": "AniList OAuth provider for Better Auth: JSON token exchange, GraphQL Viewer profile, synthetic email.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": ["better-auth", "auth", "anilist", "oauth"],
+  "repository": { "type": "git", "url": "git+https://github.com/dxbh0517/better-auth-plugins.git", "directory": "packages/anilist" },
+  "files": ["dist"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "scripts": {
+    "build": "tsdown src/index.ts --format esm --dts --clean",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "better-auth": "^1.7.0"
+  },
+  "devDependencies": {
+    "better-auth": "^1.7.28"
+  }
+}

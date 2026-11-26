@@ -1,0 +1,27 @@
+{
+  "name": "better-auth-plunk",
+  "version": "0.1.0",
+  "description": "Email OTP for Better Auth sent through Plunk, with failed sends reported to the client instead of swallowed.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": ["better-auth", "auth", "plunk", "email-otp", "otp"],
+  "repository": { "type": "git", "url": "git+https://github.com/dxbh0517/better-auth-plugins.git", "directory": "packages/plunk" },
+  "files": ["dist"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "scripts": {
+    "build": "tsdown src/index.ts --format esm --dts --clean",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "better-auth": "^1.7.0"
+  },
+  "devDependencies": {
+    "better-auth": "^1.7.28"
+  }
+}
