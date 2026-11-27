@@ -1,0 +1,36 @@
+name: Release
+# Tag anilist-vX.Y.Z or plunk-vX.Y.Z to publish that package to npm through
+# trusted publishing (no npm token).
+on:
+  push:
+    tags: ["anilist-v*", "plunk-v*"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: pnpm
+      - run: npm install -g npm@latest  # trusted publishing needs npm 11.5+
+      - run: pnpm install --frozen-lockfile
+      - name: Pick the package from the tag
+        id: pkg
+        run: |
+          name="${GITHUB_REF_NAME%%-v*}"
+          version="${GITHUB_REF_NAME#*-v}"
+          have=$(node -p "require('./packages/$name/package.json').version")
+          [ "$have" = "$version" ] || { echo "tag $version != packages/$name version $have"; exit 1; }
+          echo "dir=packages/$name" >> "$GITHUB_OUTPUT"
+      - run: pnpm typecheck && pnpm test
+      - run: pnpm build
+      - run: npm publish --access public
+        working-directory: ${{ steps.pkg.outputs.dir }}

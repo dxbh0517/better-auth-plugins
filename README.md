@@ -19,6 +19,13 @@ pnpm typecheck
 pnpm build       # tsdown → packages/*/dist
 ```
 
+## Releasing
+
+Bump `version` in `packages/<name>/package.json`, commit, then tag and push:
+`git tag anilist-v0.1.1 && git push --tags` (or `plunk-v…`). The Release
+workflow tests, builds and publishes that package through npm trusted
+publishing.
+
 ## Upstream
 
 The goal is to upstream what fits. See [UPSTREAM.md](UPSTREAM.md) for the
