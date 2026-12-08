@@ -9,8 +9,8 @@
     "typecheck": "pnpm -r typecheck"
   },
   "devDependencies": {
-    "better-auth": "^1.7.28",
-    "tsdown": "^0.23.7",
+    "better-auth": "^1.7.29",
+    "tsdown": "^0.23.8",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12"
   }
